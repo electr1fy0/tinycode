@@ -3,7 +3,7 @@ import type { PullRequestRef } from "@t3tools/contracts/pullRequest";
 import type { PullRequestReviewGuideStop } from "@t3tools/contracts/pullRequestReviewGuide";
 import { Link } from "@tanstack/react-router";
 import { T, useGT } from "gt-react";
-import { ScrollTextIcon, TriangleAlertIcon } from "lucide-react";
+import { ScrollTextIcon, TriangleAlertIcon } from "~/lib/icons";
 import { useEffect, useEffectEvent } from "react";
 
 import type { ShortcutMatchContext } from "~/keybindings";

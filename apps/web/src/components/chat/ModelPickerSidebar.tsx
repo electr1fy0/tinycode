@@ -2,7 +2,7 @@ import { Toolbar } from "@base-ui/react/toolbar";
 import type { ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { memo, type Dispatch, type SetStateAction, useLayoutEffect, useRef, useState } from "react";
 import { msg, T, useMessages } from "gt-react";
-import { PlusIcon, StarIcon } from "lucide-react";
+import { PlusIcon, StarIcon } from "~/lib/icons";
 import { ProviderInstanceIcon } from "./ProviderInstanceIcon";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
 import { cn } from "~/lib/utils";
@@ -47,7 +47,7 @@ function describeUnavailableInstance(
 const PICKER_TOOLTIP_SIDE = "left" as const;
 const PICKER_TOOLTIP_SIDE_OFFSET = 8;
 const RAIL_BUTTON_CLASS_NAME =
-  "relative isolate flex w-full cursor-pointer aspect-square items-center justify-center rounded-md transition-colors hover:bg-foreground/10 focus-visible:bg-foreground/10 focus-visible:outline-none";
+  "relative isolate flex w-full cursor-pointer aspect-square items-center justify-center rounded-[7px] opacity-70 transition-all hover:bg-foreground/[0.06] hover:opacity-100 aria-pressed:bg-foreground/[0.08] aria-pressed:opacity-100 focus-visible:bg-foreground/[0.08] focus-visible:outline-none";
 
 const ModelPickerSidebarItem = memo(function ModelPickerSidebarItem(props: {
   entry: ProviderInstanceEntry;

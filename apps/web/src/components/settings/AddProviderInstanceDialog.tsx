@@ -30,7 +30,7 @@ import {
 import type { ProviderClientDefinition } from "@t3tools/provider-core/client";
 import * as Schema from "effect/Schema";
 import { T, useGT, useMessages, Var } from "gt-react";
-import { CheckIcon, ChevronRightIcon, ExternalLinkIcon } from "lucide-react";
+import { CheckIcon, ChevronRightIcon, ExternalLinkIcon } from "~/lib/icons";
 import { type FormEvent, type KeyboardEvent, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 

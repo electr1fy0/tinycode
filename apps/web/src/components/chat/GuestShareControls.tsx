@@ -10,7 +10,7 @@ import type { ChatAttachment } from "@t3tools/contracts/chatAttachment";
 import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { ThreadGuestShare } from "@t3tools/contracts/guestShare";
 import { msg, T, useGT, plural, part } from "gt-react";
-import { CheckIcon, CopyIcon, UserIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, UserIcon } from "~/lib/icons";
 import { useState } from "react";
 import * as Atom from "effect/reactivity/Atom";
 

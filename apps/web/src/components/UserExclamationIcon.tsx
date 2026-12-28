@@ -1,4 +1,4 @@
-import { createLucideIcon } from "lucide-react";
+import { createLucideIcon } from "~/lib/icons";
 
 // Tabler's user-exclamation; Lucide has no person with an exclamation mark.
 export const UserExclamationIcon = createLucideIcon("user-exclamation", [

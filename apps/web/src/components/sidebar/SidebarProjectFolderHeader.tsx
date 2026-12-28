@@ -2,7 +2,7 @@ import type { EnvironmentThreadShell } from "@t3tools/client-runtime/state/model
 import { scopedThreadKey, scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { groupIconFallbacks } from "@t3tools/client-runtime/state/project-grouping";
 import type { ContextMenuSource } from "@t3tools/contracts/ipc";
-import { ChevronDownIcon, PinIcon, PlusIcon } from "lucide-react";
+import { ChevronDownIcon, PinIcon, PlusIcon } from "~/lib/icons";
 import { msg, T, useGT, useMessages, Var } from "gt-react";
 import { memo, useState } from "react";
 
@@ -93,7 +93,7 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
   return (
     <li
       data-testid="sidebar-project-folder"
-      className="group/project-folder relative mt-2 list-none first:mt-0"
+      className="group/project-folder relative mt-3 list-none first:mt-0"
     >
       <button
         type="button"
@@ -142,7 +142,7 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
         <ProjectFavicon
           project={group}
           fallbackProjects={groupIconFallbacks(group.memberProjects, group)}
-          className="pointer-events-none size-4 shrink-0"
+          className="pointer-events-none size-[18px] shrink-0"
         />
         <SharedTooltipTrigger
           render={
@@ -153,7 +153,7 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
                   setCutOffName(name.scrollWidth > name.clientWidth ? group.displayName : null),
                 );
               }}
-              className="min-w-0 flex-1 truncate text-sm font-medium text-sidebar-foreground/90"
+              className="min-w-0 flex-1 truncate text-[12px] font-medium text-sidebar-foreground/55 transition-colors group-hover/project-folder:text-sidebar-foreground/85"
               dir={textDirection(group.displayName)}
             />
           }

@@ -18,7 +18,7 @@ import { T, useGT, useMessages } from "gt-react";
 import { use, useState } from "react";
 import { type ChatMessage } from "../../types";
 import ChatMarkdown from "../ChatMarkdown";
-import { GitForkIcon, LayoutGridIcon, ReplyIcon } from "lucide-react";
+import { GitForkIcon, LayoutGridIcon, ReplyIcon } from "~/lib/icons";
 import {
   captureAssistantMessageOpening,
   type AssistantCitationSourceAnchor,

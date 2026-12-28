@@ -5,7 +5,7 @@ import {
   newArgumentRow,
 } from "@t3tools/client-runtime/argument-rows";
 import { T, useGT } from "gt-react";
-import { PlusIcon, XIcon } from "lucide-react";
+import { PlusIcon, XIcon } from "~/lib/icons";
 import { type ClipboardEvent, type ReactNode, useState } from "react";
 
 import { Button } from "../ui/button";

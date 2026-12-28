@@ -1,6 +1,6 @@
 import { backgroundActivityOverrideSettings } from "@t3tools/client-runtime/provider-advanced";
 import { useScopedSettingsWriteAllowed } from "./useScopedSettings";
-import { SettingsIcon } from "lucide-react";
+import { SettingsIcon } from "~/lib/icons";
 import { msg, plural, T, useGT, useMessages, type Msg } from "gt-react";
 import { useRef, useState } from "react";
 import {

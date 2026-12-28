@@ -19,7 +19,7 @@ import { isOrchestrationV2WorkActive } from "@t3tools/contracts/orchestrationV2"
 import { threadContextRecord } from "@t3tools/shared/composerContextReferences";
 import { deriveSubagentElapsedMs } from "@t3tools/shared/orchestrationTiming";
 import { T, useGT, useMessages } from "gt-react";
-import { ArrowLeftIcon, ArrowUpRightIcon, SquareIcon, Trash2Icon, XIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowUpRightIcon, SquareIcon, Trash2Icon, XIcon } from "~/lib/icons";
 import { useEffect, useState, type ReactNode } from "react";
 
 import { useClosedViewStore } from "../../closedViewStore";

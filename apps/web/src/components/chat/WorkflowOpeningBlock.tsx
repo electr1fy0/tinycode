@@ -12,7 +12,7 @@ import {
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { ServerProvider } from "@t3tools/contracts/server";
-import { ChevronRightIcon, WorkflowIcon } from "lucide-react";
+import { ChevronRightIcon, WorkflowIcon } from "~/lib/icons";
 import { useState } from "react";
 
 import { cn } from "../../lib/utils";

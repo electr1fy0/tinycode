@@ -3,7 +3,7 @@ import { composerModelMentionsToPlainText } from "@t3tools/client-runtime/compos
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import { graphemePrefix } from "@t3tools/shared/graphemes";
 import { mSource, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
-import { BookmarkIcon, FileIcon, FileTextIcon } from "lucide-react";
+import { BookmarkIcon, FileIcon, FileTextIcon } from "~/lib/icons";
 import { memo, useEffect, useEffectEvent, useRef, useState, type RefObject } from "react";
 import { assistantCitationsToPlainText } from "@t3tools/shared/assistantCitations";
 import { replaceComposerContextReferences } from "@t3tools/shared/composerContextReferences";

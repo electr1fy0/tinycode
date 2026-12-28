@@ -12,7 +12,7 @@ import {
   PROJECT_FILE_BACKED_SETTINGS,
   type ProjectFileBackedSettingKey,
 } from "@t3tools/contracts/t3ProjectFile";
-import { CheckIcon, ChevronRightIcon, LayersIcon } from "lucide-react";
+import { CheckIcon, ChevronRightIcon, LayersIcon } from "~/lib/icons";
 import * as Equal from "effect/Equal";
 import { mSource, msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
 

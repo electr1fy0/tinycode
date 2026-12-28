@@ -10,7 +10,7 @@ import { errorDisplayMessage, thrownErrorMessage } from "@t3tools/client-runtime
 import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
 import { SessionPermissions } from "./SessionPermissions";
 import { Navigate, useLocation, useNavigate } from "@tanstack/react-router";
-import { ChevronRightIcon, EllipsisIcon, PencilIcon, PinIcon, PinOffIcon } from "lucide-react";
+import { ChevronRightIcon, EllipsisIcon, PencilIcon, PinIcon, PinOffIcon } from "~/lib/icons";
 import { useAtom, useAtomValue } from "@effect/atom-react";
 import { Fragment, type ReactNode, useState } from "react";
 import { msg, T, useGT, useMessages, Var } from "gt-react";

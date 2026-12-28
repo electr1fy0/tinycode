@@ -1,7 +1,7 @@
 import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
-import { CheckIcon, StarIcon } from "lucide-react";
+import { CheckIcon, StarIcon } from "~/lib/icons";
 import { getDisplayModelName } from "./providerIconUtils";
 import { ComboboxItem } from "../ui/combobox";
 import { Button } from "../ui/button";
@@ -53,7 +53,8 @@ export const ModelListRow = memo(function ModelListRow(props: {
       value={modelPickerModelKey(props.instanceId, props.slug)}
       disabled={Boolean(props.disabledReason)}
       className={cn(
-        "group relative w-full !min-w-0 max-w-full cursor-pointer",
+        "group relative w-full !min-w-0 max-w-full cursor-pointer rounded-[7px] py-1.5 px-2 transition-colors",
+        props.isSelected && "bg-foreground/[0.05]",
         props.disabledReason &&
           "data-disabled:pointer-events-auto data-disabled:cursor-not-allowed",
       )}
@@ -67,15 +68,15 @@ export const ModelListRow = memo(function ModelListRow(props: {
         acpRegistryIconUrl={props.acpRegistryIconUrl}
         showBadge={props.showInstanceBadge}
         badgeText={props.providerBadgeText}
-        className="h-4"
+        className="h-3.5 opacity-65 transition-opacity group-hover:opacity-100 group-data-highlighted:opacity-100"
         size="compact"
-        iconClassName="size-4"
+        iconClassName="size-3.5"
         indicatorBackground="var(--popover)"
       />
       <div className="min-w-0 flex-1 text-left">
         <div className="flex min-w-0 items-center gap-2">
           <div
-            className="min-w-0 truncate text-sm font-normal leading-snug"
+            className="min-w-0 truncate text-[13px] font-normal leading-snug text-foreground/90"
             // Names the row in full on hover only when it is cut off.
             onPointerEnter={(event) => {
               const name = event.currentTarget;

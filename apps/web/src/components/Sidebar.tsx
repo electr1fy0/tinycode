@@ -81,7 +81,14 @@ import {
 } from "@t3tools/client-runtime/environment";
 import { resolveListedAncestorThreadRef } from "@t3tools/client-runtime/state/threads";
 
-import { ChevronDownIcon, ListFilterIcon, PlusIcon, XIcon } from "lucide-react";
+import {
+  ChevronDownIcon,
+  ListFilterIcon,
+  PlusIcon,
+  SearchIcon,
+  SquarePenIcon,
+  XIcon,
+} from "~/lib/icons";
 import {
   memo,
   useEffect,
@@ -1522,12 +1529,11 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     delegatedUnderParent,
     routeRowThreadKey,
     departingThreadKey,
-    folderGroups: boringSidebarEnabled
-      ? scopedProjectGroups.length === 0
+    folderGroups:
+      scopedProjectGroups.length === 0
         ? // An archived project keeps a folder for its active threads, below the rest.
           [...scopeGroups, ...projectGroups.filter((project) => project.archived)]
-        : scopedProjectGroups
-      : null,
+        : scopedProjectGroups,
     keepEmptyFolders: (group) =>
       scopedProjectGroups.length > 0 || (group.pinned && !group.archived),
   });
@@ -3784,9 +3790,83 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     shortcutLabelForCommand(keybindings, "chat.new") ??
     (canReuseCurrentProject ? shortcutLabelForCommand(keybindings, "chat.newLocal") : undefined);
   const newThreadInProjectShortcutLabel = shortcutLabelForCommand(keybindings, "chat.newLocal");
+  const [searchExpanded, setSearchExpanded] = useState(false);
+  const openSidebarSearch = () => {
+    setSearchExpanded(true);
+    requestAnimationFrame(() => {
+      threadSearchInputRef.current?.focus();
+    });
+  };
+  const projectScopeControl =
+    projects.length > 0 || excludedIds.length > 0 ? (
+      <SidebarProjectScopeMenu
+        triggerRef={projectScopeTriggerRef}
+        environments={environments}
+        excludedEnvironmentIds={excludedEnvironmentIds}
+        onChangeEnvironmentFilter={changeEnvironmentFilter}
+        scopeGroups={scopeGroups}
+        scopedProjectGroups={scopedProjectGroups}
+        projectScopeKeys={projectScopeKeys}
+        showProjectEnvironments={showProjectEnvironments}
+        primaryEnvironmentId={primaryEnvironmentId}
+        environmentMachineById={environmentMachineById}
+        keybindings={keybindings}
+        onSetProjectScopeKeys={setProjectScopeKeys}
+        onToggleProjectScopeKey={toggleProjectScopeKey}
+        onOpenProjectSettings={openProjectSettings}
+        onOpenAddProject={openAddProjectCommandPalette}
+      />
+    ) : null;
+  const newThreadLabel = newThreadShortcutLabel
+    ? gt`New thread (${{ shortcut: newThreadShortcutLabel }})`
+    : gt`New thread`;
   return (
     <SidebarFolderDrop>
-      <SidebarChromeHeader isElectron={isElectron} />
+      <SidebarChromeHeader
+        isElectron={isElectron}
+        actions={
+          <>
+            <SharedTooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label={gt`Search threads`}
+                  aria-expanded={searchExpanded || isSearchingThreads}
+                  onClick={() => {
+                    if (searchExpanded && !isSearchingThreads) {
+                      setSearchExpanded(false);
+                    } else {
+                      openSidebarSearch();
+                    }
+                  }}
+                />
+              }
+              label={gt`Search threads`}
+              side="bottom"
+            >
+              <SearchIcon className="size-3.5 text-sidebar-muted-foreground" />
+            </SharedTooltipTrigger>
+            <SharedTooltipTrigger
+              render={
+                <Button
+                  type="button"
+                  size="icon-sm"
+                  variant="ghost"
+                  aria-label={gt`New thread`}
+                  disabled={projects.length === 0}
+                  onClick={handleNewThreadClick}
+                />
+              }
+              label={newThreadLabel}
+              side="bottom"
+            >
+              <SquarePenIcon className="size-3.5 text-sidebar-muted-foreground" />
+            </SharedTooltipTrigger>
+          </>
+        }
+      />
       <SidebarContent
         ref={sidebarContentRef}
         className={cn(
@@ -3801,7 +3881,10 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         )}
         fixedHeader={
           <SidebarGroup
-            className="z-[1]"
+            className={cn(
+              "z-[1]",
+              !searchExpanded && !isSearchingThreads && scopedProjectGroups.length === 0 && "hidden",
+            )}
             onBlur={(event) => {
               const next = event.relatedTarget;
               if (
@@ -3816,25 +3899,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           >
             <SidebarThreadHeader
               hasProjects={projects.length > 0 || excludedIds.length > 0}
-              projectScope={
-                <SidebarProjectScopeMenu
-                  triggerRef={projectScopeTriggerRef}
-                  environments={environments}
-                  excludedEnvironmentIds={excludedEnvironmentIds}
-                  onChangeEnvironmentFilter={changeEnvironmentFilter}
-                  scopeGroups={scopeGroups}
-                  scopedProjectGroups={scopedProjectGroups}
-                  projectScopeKeys={projectScopeKeys}
-                  showProjectEnvironments={showProjectEnvironments}
-                  primaryEnvironmentId={primaryEnvironmentId}
-                  environmentMachineById={environmentMachineById}
-                  keybindings={keybindings}
-                  onSetProjectScopeKeys={setProjectScopeKeys}
-                  onToggleProjectScopeKey={toggleProjectScopeKey}
-                  onOpenProjectSettings={openProjectSettings}
-                  onOpenAddProject={openAddProjectCommandPalette}
-                />
-              }
+              projectScope={projectScopeControl}
               onNewThread={handleNewThreadClick}
               newThreadDisabled={projects.length === 0}
               newThreadShortcutLabel={newThreadShortcutLabel}
@@ -3843,12 +3908,20 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               searchInputRef={threadSearchInputRef}
               searchQuery={threadSearchQuery}
               onSearchQueryChange={changeThreadSearch}
-              onSearchFocus={() => setSearchFocused(true)}
+              onSearchFocus={() => {
+                setSearchFocused(true);
+                setSearchExpanded(true);
+              }}
               onSearchKeyDown={handleThreadSearchKeyDown}
               isSearching={isSearchingThreads}
               searchResultKeys={searchResultKeys}
               searchHighlight={searchHighlight}
               onClearSearch={clearThreadSearch}
+              expanded={searchExpanded}
+              onCollapse={() => {
+                setSearchExpanded(false);
+                setSearchFocused(false);
+              }}
             />
             {scopedProjectGroups.length > 0 && !showEmptyState ? (
               <div className="mt-1 flex px-2">
@@ -3881,7 +3954,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           </SidebarGroup>
         }
       >
-        <SidebarGroup className="flex-1" role="presentation">
+        <SidebarGroup className="flex-1 pt-1" role="presentation">
           {showRecentSearches ? (
             <>
               <SidebarRecentSearches

@@ -3,7 +3,7 @@ import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import { groupIconFallbacks } from "@t3tools/client-runtime/state/project-grouping";
 import { projectSearchPathTerm } from "@t3tools/shared/paletteSearch";
 import { mSource, T, useGT } from "gt-react";
-import { MessageSquareDashedIcon } from "lucide-react";
+import { MessageSquareDashedIcon } from "~/lib/icons";
 import { Fragment } from "react";
 
 import type { MessageResolver } from "../i18n/messages";

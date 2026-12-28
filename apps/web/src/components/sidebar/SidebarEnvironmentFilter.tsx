@@ -1,7 +1,7 @@
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import { useGT } from "gt-react";
-import { ChevronDownIcon, ChevronUpIcon, ServerIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronUpIcon, ServerIcon } from "~/lib/icons";
 import { useId, useState } from "react";
 
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";

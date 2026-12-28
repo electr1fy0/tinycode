@@ -24,7 +24,7 @@ import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { formatEnvironmentQueryError } from "~/state/query";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
-import { PlusIcon, ServerIcon } from "lucide-react";
+import { PlusIcon, ServerIcon } from "~/lib/icons";
 import { useId, useState } from "react";
 import { msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 

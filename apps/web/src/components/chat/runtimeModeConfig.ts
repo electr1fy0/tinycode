@@ -13,7 +13,7 @@ import {
   PenLineIcon,
   ShieldCheckIcon,
   ShieldOffIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 
 export const runtimeModeConfig: Record<
   RuntimeMode,

@@ -8,7 +8,7 @@ import {
 import type { PreviewAnnotationPoint, PreviewAnnotationRect } from "@t3tools/contracts/ipc";
 import { resolveEventKeys } from "@t3tools/shared/keybindingMatching";
 import { useGT } from "gt-react";
-import { EraserIcon, MoveUpRightIcon, PencilIcon, TypeIcon, Undo2Icon } from "lucide-react";
+import { EraserIcon, MoveUpRightIcon, PencilIcon, TypeIcon, Undo2Icon } from "~/lib/icons";
 import { use, useEffect, useEffectEvent, useRef, useState, type PointerEvent } from "react";
 
 import { isContextMenuOpen } from "../../contextMenuFallback";

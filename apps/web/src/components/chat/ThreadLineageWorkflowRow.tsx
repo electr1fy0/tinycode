@@ -9,7 +9,7 @@ import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { msg, T, useGT, useMessages, plural, part, type Msg } from "gt-react";
-import { ChevronDownIcon, SquareIcon } from "lucide-react";
+import { ChevronDownIcon, SquareIcon } from "~/lib/icons";
 import { useState, type ReactNode } from "react";
 
 import { AgentElapsed, WorkflowMemberElapsed } from "./AgentElapsed";

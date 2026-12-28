@@ -5,7 +5,7 @@ import type { ScopedThreadRef } from "@t3tools/contracts/environment";
 import type { ResolvedKeybindingsConfig } from "@t3tools/contracts/keybindings";
 import * as Schema from "effect/Schema";
 import { T } from "gt-react";
-import { PanelRightIcon } from "lucide-react";
+import { PanelRightIcon } from "~/lib/icons";
 import { type KeyboardEvent as ReactKeyboardEvent, Suspense, useState } from "react";
 
 import type { DraftId } from "../../composerDraftStore";

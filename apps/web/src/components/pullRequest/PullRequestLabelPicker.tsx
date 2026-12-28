@@ -1,7 +1,7 @@
 import { useAtomCommand } from "~/state/use-atom-command";
 import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type { PullRequestLabelCandidate, PullRequestRef } from "@t3tools/contracts/pullRequest";
-import { CheckIcon, TagIcon } from "lucide-react";
+import { CheckIcon, TagIcon } from "~/lib/icons";
 import { msg, useGT, useMessages } from "gt-react";
 import { useState } from "react";
 

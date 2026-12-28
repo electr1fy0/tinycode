@@ -21,7 +21,7 @@ import { formatExpiresInLabel } from "@t3tools/client-runtime/relative-time";
 
 import { managedCapabilityDenial } from "@t3tools/client-runtime/contract-labels";
 import { AUTH_SCOPE_OPTIONS as PAIRING_SCOPE_OPTIONS } from "@t3tools/shared/authScopeOptions";
-import { CheckIcon, PlusIcon, QrCodeIcon } from "lucide-react";
+import { CheckIcon, PlusIcon, QrCodeIcon } from "~/lib/icons";
 import { type ReactNode, memo, useId, useRef, useState } from "react";
 import { T, useGT, useMessages } from "gt-react";
 import {

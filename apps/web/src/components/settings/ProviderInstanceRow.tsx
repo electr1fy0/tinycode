@@ -1,7 +1,7 @@
 import type { ProviderInstanceConfig } from "@t3tools/contracts/providerInstance";
 import type { ServerProvider } from "@t3tools/contracts/server";
 import { useMessages } from "gt-react";
-import { ArrowUpCircleIcon, InfoIcon } from "lucide-react";
+import { ArrowUpCircleIcon, InfoIcon } from "~/lib/icons";
 
 import { cn } from "../../lib/utils";
 import {

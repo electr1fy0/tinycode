@@ -15,7 +15,7 @@ import type { EnvironmentId, ThreadId } from "@t3tools/contracts/baseSchemas";
 import { type ThreadIssueLink, threadIssueKeysEqual } from "@t3tools/contracts/issue";
 import type { ThreadPullRequestLink } from "@t3tools/contracts/threadPullRequest";
 import * as Atom from "effect/reactivity/Atom";
-import { CheckIcon, MessageSquareIcon } from "lucide-react";
+import { CheckIcon, MessageSquareIcon } from "~/lib/icons";
 import { T, useGT, Var } from "gt-react";
 import { useState } from "react";
 

@@ -2,7 +2,7 @@
 
 import type { WrappedReport } from "@t3tools/shared/wrappedReport";
 import { part, plural, T, useGT, useLocale } from "gt-react";
-import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon, RotateCwIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon, RotateCwIcon } from "~/lib/icons";
 import { useEffect, useRef, useState } from "react";
 
 import { useStableCallback } from "~/hooks/useStableCallback";

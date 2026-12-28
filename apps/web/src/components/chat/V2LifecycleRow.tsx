@@ -60,7 +60,7 @@ import {
   EraserIcon,
   GitForkIcon,
   MessageSquareIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 
 import { Spinner } from "../ui/spinner";
 import { Tooltip, TooltipTrigger } from "../ui/tooltip";

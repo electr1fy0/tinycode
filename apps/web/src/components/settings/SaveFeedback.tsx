@@ -1,5 +1,5 @@
 import { T, useGT } from "gt-react";
-import { CheckIcon } from "lucide-react";
+import { CheckIcon } from "~/lib/icons";
 import { useRef, useState } from "react";
 
 import { cn } from "~/lib/utils";

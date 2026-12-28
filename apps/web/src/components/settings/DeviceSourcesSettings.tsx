@@ -19,7 +19,7 @@ import type {
 } from "@t3tools/contracts/device";
 import { isManagedSettingPath } from "@t3tools/contracts/managedPolicy";
 import type { ServerSettingsPatch } from "@t3tools/contracts/settings";
-import { ChevronDownIcon, MoreVertical, PlusIcon } from "lucide-react";
+import { ChevronDownIcon, MoreVertical, PlusIcon } from "~/lib/icons";
 
 import { cn, randomUUID } from "../../lib/utils";
 import { deviceEnvironment } from "../../state/device";

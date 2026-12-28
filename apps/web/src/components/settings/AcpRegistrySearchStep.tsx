@@ -19,7 +19,7 @@ import {
   isConfiguredAcpRegistryAgent,
   isFirstClassAcpAgent,
 } from "@t3tools/client-runtime/acp-agents";
-import { ChevronDownIcon, ExternalLinkIcon, SearchIcon } from "lucide-react";
+import { ChevronDownIcon, ExternalLinkIcon, SearchIcon } from "~/lib/icons";
 import { type M, msg, T, useGT, useMessages, Var, plural, part } from "gt-react";
 import { type FormEvent, type Ref, useState } from "react";
 

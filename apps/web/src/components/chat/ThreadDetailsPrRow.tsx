@@ -18,7 +18,7 @@ import {
   FileDiffIcon,
   GitBranchIcon,
   TriangleAlertIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import * as AsyncResult from "effect/reactivity/AsyncResult";
 import { useState, type MouseEvent as ReactMouseEvent } from "react";
 

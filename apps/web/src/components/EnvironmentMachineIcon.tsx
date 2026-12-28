@@ -1,6 +1,6 @@
 import type { EnvironmentMachineKind } from "@t3tools/contracts/environment";
 import { msg, type Msg } from "gt-react";
-import { CloudIcon, LaptopIcon, MonitorIcon, ServerIcon, type LucideProps } from "lucide-react";
+import { CloudIcon, LaptopIcon, MonitorIcon, ServerIcon, type LucideProps } from "~/lib/icons";
 import type { FunctionComponent, SVGProps } from "react";
 import { LinuxIcon } from "./Icons";
 

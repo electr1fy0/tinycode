@@ -5,7 +5,7 @@ import type {
   OrchestrationV2NativeChildWork,
 } from "@t3tools/contracts/orchestrationV2";
 import { T, useGT } from "gt-react";
-import { ListTreeIcon } from "lucide-react";
+import { ListTreeIcon } from "~/lib/icons";
 import { useState } from "react";
 
 import { orchestrationEnvironment } from "../../state/orchestration";

@@ -36,6 +36,7 @@ import {
   trackPendingUserInputRequest,
   useQuestionAttachmentPreparation,
 } from "../../questionAttachments";
+import type { ContextWindowSnapshot } from "@t3tools/client-runtime/state/context-window";
 import type { AssistantCitation } from "@t3tools/contracts/assistantCitations";
 import { AuthOrchestrationOperateScope, AuthProvidersManageScope } from "@t3tools/contracts/auth";
 import type {
@@ -182,6 +183,7 @@ import { ComposerBanner } from "./ComposerBanner";
 import { ReadAloudBar } from "./ReadAloudBar";
 import { composerMainSurfaceClassName } from "./ComposerSurface";
 import { CollapsedComposerPromptPreview } from "./CollapsedComposerPromptPreview";
+import { ComposerContextUsageRing } from "./ComposerContextUsageRing";
 import { ComposerBannerStack, type ComposerBannerStackItem } from "./ComposerBannerStack";
 import {
   attachmentsToReleaseOnUploadCapabilityLoss,
@@ -321,7 +323,7 @@ import { observeResize } from "~/lib/observeResize";
 const isEnvironmentRequestInvalidError = Schema.is(EnvironmentRequestInvalidError);
 import { toastManager } from "../ui/toast";
 
-import { ArrowRightIcon, BuildingIcon, PlayIcon, ReplyIcon } from "lucide-react";
+import { ArrowRightIcon, BuildingIcon, PlayIcon, ReplyIcon } from "~/lib/icons";
 import { useNavigate } from "@tanstack/react-router";
 import { assistantCitationLabel } from "@t3tools/shared/assistantCitations";
 import { openAssistantCitation, sideChatParentId } from "../../lib/assistantCitationNavigation";
@@ -555,6 +557,8 @@ export interface ChatComposerProps {
   /** The Scroll to end button is showing just above the composer, where the level pill floats. */
   scrollToEndShown?: boolean;
   resumeCompactionTokens: number | null;
+  contextWindow?: ContextWindowSnapshot | null;
+  metaRowHost?: HTMLElement | null;
   keepFullHistory: boolean;
   onToggleKeepFullHistory: () => void;
   onUsageLimitsCommand?: (() => void) | undefined;
@@ -5197,7 +5201,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
             data-chat-composer-surface="true"
             data-chat-composer-mobile-collapsed={isComposerCollapsedMobile ? "true" : "false"}
             className={cn(
-              "rounded-2xl transition-[background-color] duration-200",
+              "rounded-[14px] transition-[background-color] duration-200",
               "in-data-[thread-context-over]:bg-accent/45 in-data-[thread-context-over]:ring-1 in-data-[thread-context-over]:ring-inset in-data-[thread-context-over]:ring-primary/70",
               isDragOverComposer ? "bg-accent/45 ring-1 ring-inset ring-primary/70" : null,
               projectSelectionRequired ? "opacity-75" : null,
@@ -5557,13 +5561,9 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                   className="relative flex min-w-0 flex-1 flex-nowrap items-center justify-end gap-2"
                 >
                   <div
-                    ref={attachExpandedComposerControls}
-                    data-chat-composer-controls="footer"
-                    data-chat-composer-footer-controls="true"
-                    className={cn("relative flex min-w-0 flex-1 items-center justify-end gap-0.5")}
-                  >
-                    {composerControls}
-                  </div>
+                    data-chat-composer-controls="footer-spacer"
+                    className="relative flex min-w-0 flex-1 items-center justify-end gap-0.5"
+                  />
                   <ComposerFooterPrimaryActions
                     // Stop state belongs to one thread; the composer stays mounted across threads.
                     key={`${environmentId}:${activeThreadId ?? "new"}`}
@@ -5640,12 +5640,60 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
             ) : null}
           </div>
         </div>
+        {props.metaRowHost
+          ? null
+          : (
+              <div
+                data-chat-composer-meta-row="true"
+                className="mt-1.5 flex items-center justify-between gap-2 px-1.5"
+              >
+                <div
+                  ref={attachExpandedComposerControls}
+                  data-chat-composer-controls="footer"
+                  data-chat-composer-footer-controls="true"
+                  className="flex min-w-0 items-center gap-1 text-muted-foreground/75 [&_button]:h-5 [&_button]:rounded-[6px] [&_button]:px-1.5 [&_button]:text-[11px]! [&_button]:font-normal! [&_svg]:size-3!"
+                >
+                  {composerControls}
+                </div>
+                <ComposerContextUsageRing
+                  environmentId={environmentId}
+                  providerInstanceId={selectedInstanceId}
+                  cwd={gitCwd}
+                  usage={props.contextWindow ?? null}
+                />
+              </div>
+            )}
       </div>
     </form>
   );
+  const composerMetaRowPortal = props.metaRowHost
+    ? createPortal(
+      <div
+        data-chat-composer-meta-row="true"
+        className="flex w-full items-center justify-between gap-2 px-0.5"
+      >
+        <div
+          ref={attachExpandedComposerControls}
+          data-chat-composer-controls="footer"
+          data-chat-composer-footer-controls="true"
+          className="flex min-w-0 items-center gap-1 text-muted-foreground/75 [&_button]:h-5 [&_button]:rounded-[6px] [&_button]:px-1.5 [&_button]:text-[11px]! [&_button]:font-normal! [&_svg]:size-3!"
+        >
+          {composerControls}
+        </div>
+        <ComposerContextUsageRing
+          environmentId={environmentId}
+          providerInstanceId={selectedInstanceId}
+          cwd={gitCwd}
+          usage={props.contextWindow ?? null}
+        />
+      </div>,
+        props.metaRowHost,
+      )
+    : null;
   return (
     <>
       {composerForm}
+      {composerMetaRowPortal}
       {addingSecret ? (
         <AddSecretDialog
           environmentId={environmentId}

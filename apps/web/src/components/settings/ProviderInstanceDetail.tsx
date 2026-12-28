@@ -45,7 +45,7 @@ import {
   InfoIcon,
   LogInIcon,
   MoreVertical,
-} from "lucide-react";
+} from "~/lib/icons";
 import { type ReactNode, useState } from "react";
 
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";

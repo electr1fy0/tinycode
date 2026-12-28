@@ -54,7 +54,7 @@ import {
   ExternalLinkIcon,
   XIcon,
   RotateCcwIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import type { SideThreadOpenIntent } from "@t3tools/client-runtime/side-thread";
 import { Button, InlineButton } from "../ui/button";
 import { SideThreadsOpenContext, useSideThreadTrigger } from "../../hooks/useSideThreadTrigger";

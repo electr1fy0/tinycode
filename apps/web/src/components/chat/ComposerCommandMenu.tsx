@@ -18,7 +18,7 @@ import {
   SettingsIcon,
   UserRoundIcon,
   type LucideIcon,
-} from "lucide-react";
+} from "~/lib/icons";
 import { LegendList } from "@legendapp/list/react";
 import { msg, useGT, useMessages, type Msg } from "gt-react";
 import {

@@ -16,7 +16,7 @@ import {
   toCommandArgumentRows,
 } from "@t3tools/client-runtime/provider-settings-form";
 import { T, useGT, useMessages } from "gt-react";
-import { ExternalLinkIcon, XIcon } from "lucide-react";
+import { ExternalLinkIcon, XIcon } from "~/lib/icons";
 
 import { Button, InlineButton } from "../ui/button";
 import { DraftInput } from "../ui/draft-input";

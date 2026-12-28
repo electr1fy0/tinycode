@@ -1,5 +1,5 @@
 import { useGT } from "gt-react";
-import { SearchIcon, SquarePenIcon, XIcon } from "lucide-react";
+import { SearchIcon, XIcon } from "~/lib/icons";
 import {
   type ComponentProps,
   type KeyboardEvent as ReactKeyboardEvent,
@@ -37,16 +37,18 @@ export interface SidebarThreadHeaderProps {
   searchResultKeys: ReadonlyArray<string>;
   searchHighlight: SearchHighlight;
   onClearSearch: () => void;
+  expanded?: boolean;
+  onCollapse?: () => void;
 }
 
 export function SidebarThreadHeader({
   hasProjects,
   projectScope,
-  onNewThread,
-  newThreadDisabled,
-  newThreadShortcutLabel,
-  newThreadInProjectShortcutLabel,
-  showNewThreadInProjectHint,
+  onNewThread: _onNewThread,
+  newThreadDisabled: _newThreadDisabled,
+  newThreadShortcutLabel: _newThreadShortcutLabel,
+  newThreadInProjectShortcutLabel: _newThreadInProjectShortcutLabel,
+  showNewThreadInProjectHint: _showNewThreadInProjectHint,
   searchInputRef,
   searchQuery,
   onSearchQueryChange,
@@ -56,66 +58,53 @@ export function SidebarThreadHeader({
   searchResultKeys,
   searchHighlight,
   onClearSearch,
+  expanded = true,
+  onCollapse,
 }: SidebarThreadHeaderProps) {
   const gt = useGT();
-  const newThreadLabel = newThreadShortcutLabel
-    ? gt`New thread (${{ shortcut: newThreadShortcutLabel }})`
-    : gt`New thread`;
+
+  if (!expanded && !isSearching) {
+    return null;
+  }
 
   return (
-    <div className="isolate flex items-center gap-1">
-      <div className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium text-sidebar-muted-foreground hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-within:bg-sidebar-row-hover focus-within:text-sidebar-foreground focus-within:ring-1 focus-within:ring-inset focus-within:ring-ring/70">
-        <SearchIcon className="size-4 shrink-0 text-(--sidebar-icon-color)" />
+    <div className="isolate flex items-center gap-1 pb-1">
+      <div className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-[9px] bg-sidebar-row-hover px-2 py-1.5 text-[13px] font-medium text-sidebar-foreground ring-1 ring-inset ring-sidebar-border">
+        <SearchIcon className="size-3.5 shrink-0 text-sidebar-muted-foreground" />
         <SidebarSearchInput
           inputRef={searchInputRef}
           query={searchQuery}
           onQueryChange={onSearchQueryChange}
           onFocus={onSearchFocus}
-          onKeyDown={onSearchKeyDown}
+          onKeyDown={(event) => {
+            onSearchKeyDown(event);
+            if (event.key === "Escape" && !isSearching) {
+              onCollapse?.();
+            }
+          }}
           isSearching={isSearching}
           resultKeys={searchResultKeys}
           highlight={searchHighlight}
         />
-        {isSearching ? (
-          <Button
-            type="button"
-            size="icon-micro"
-            variant="ghost-muted"
-            className="shrink-0"
-            aria-label={gt`Clear thread search`}
-            onClick={() => {
+        <Button
+          type="button"
+          size="icon-micro"
+          variant="ghost-muted"
+          className="shrink-0"
+          aria-label={isSearching ? gt`Clear thread search` : gt`Close search`}
+          onClick={() => {
+            if (isSearching) {
               onClearSearch();
               searchInputRef.current?.focus();
-            }}
-          >
-            <XIcon className="size-3" />
-          </Button>
-        ) : null}
-      </div>
-      <div className="flex shrink-0 items-center">
-        {hasProjects ? projectScope : null}
-        <SidebarHeaderIconButton
-          label={gt`New thread`}
-          tooltip={
-            showNewThreadInProjectHint ? (
-              <span className="flex flex-col gap-0.5">
-                <span>{newThreadLabel}</span>
-                <span className="text-muted-foreground">
-                  {newThreadInProjectShortcutLabel
-                    ? gt`New thread in current project: Shift+click (${{ shortcut: newThreadInProjectShortcutLabel }})`
-                    : gt`New thread in current project: Shift+click`}
-                </span>
-              </span>
-            ) : (
-              newThreadLabel
-            )
-          }
-          disabled={newThreadDisabled}
-          onClick={onNewThread}
+            } else {
+              onCollapse?.();
+            }
+          }}
         >
-          <SquarePenIcon />
-        </SidebarHeaderIconButton>
+          <XIcon className="size-3" />
+        </Button>
       </div>
+      {hasProjects ? <div className="flex shrink-0 items-center">{projectScope}</div> : null}
     </div>
   );
 }

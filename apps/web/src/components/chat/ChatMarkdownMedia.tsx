@@ -13,7 +13,7 @@ import {
   resolveWorkspaceFilePath,
 } from "@t3tools/shared/path";
 import { msg, useGT, useMessages } from "gt-react";
-import { TriangleAlertIcon } from "lucide-react";
+import { TriangleAlertIcon } from "~/lib/icons";
 import {
   createContext,
   memo,

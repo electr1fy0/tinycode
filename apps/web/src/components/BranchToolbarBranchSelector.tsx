@@ -21,7 +21,7 @@ import {
 import type { VcsRef } from "@t3tools/contracts/git";
 import type { ContextMenuItem } from "@t3tools/contracts/ipc";
 import { msg, T, useGT, useMessages, Var, plural, part, select } from "gt-react";
-import { GitBranchIcon } from "lucide-react";
+import { GitBranchIcon } from "~/lib/icons";
 import {
   useEffect,
   useEffectEvent,

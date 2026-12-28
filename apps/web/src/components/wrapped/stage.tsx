@@ -1,7 +1,7 @@
 /* oxlint-disable shadcn/no-unknown-classes -- the story's own stylesheet is in styles.ts */
 
 import { T, useGT } from "gt-react";
-import { ChevronLeftIcon, CopyIcon, DownloadIcon, RotateCwIcon, ShareIcon } from "lucide-react";
+import { ChevronLeftIcon, CopyIcon, DownloadIcon, RotateCwIcon, ShareIcon } from "~/lib/icons";
 import { type CSSProperties, type ReactNode, useEffect, useRef, useState } from "react";
 
 import { isElectron } from "~/env";

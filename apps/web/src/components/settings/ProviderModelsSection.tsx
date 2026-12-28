@@ -1,4 +1,4 @@
-import { ArrowDownIcon, ArrowUpIcon, MoreVertical, PlusIcon, StarIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, MoreVertical, PlusIcon, StarIcon } from "~/lib/icons";
 import { part, plural, T, useGT, useMessages } from "gt-react";
 import { memo, useEffect, useId, useRef, useState } from "react";
 import type { ProviderDriverKind, ProviderInstanceId } from "@t3tools/contracts/providerInstance";
