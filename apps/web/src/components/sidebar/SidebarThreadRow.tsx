@@ -1949,7 +1949,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         {inFolder && !outline ? (
           <span
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 start-[calc(var(--sidebar-row-content-inset)+8.5px)] w-px bg-sidebar-border"
+            className="pointer-events-none absolute inset-y-0 start-[14.5px] w-px bg-sidebar-border"
           />
         ) : null}
         {outline && props.dragInGroup !== false ? (
@@ -2001,7 +2001,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                 // Push the rounded row pill past the vertical tree line so hover/active never crosses it.
                 outline
                   ? "ps-3"
-                  : inFolder && "ms-7 w-[calc(100%-1.75rem)] ps-2.5",
+                  : inFolder && "ms-6 w-[calc(100%-1.5rem)] ps-2",
               )}
               onClick={handleClick}
               onPointerEnter={intentPrefetch.onPointerEnter}
